@@ -109,9 +109,9 @@ for i, (menu, image_url) in enumerate(menus.items()):
     # 하트 버튼 만들기
     with col3:
         if st.button(
-            f"❤️ {st.session_state.hearts[menu]}",
-            key=f"heart_{i}"
-        ):
+    f"❤️ {st.session_state.hearts[menu]}",
+    key=f"lunch_heart_{menu}"
+):
             # 버튼을 누르면 하트 수 1 증가
             st.session_state.hearts[menu] += 1
             st.rerun()
