@@ -17,87 +17,84 @@ body {
   font-family: "Malgun Gothic", sans-serif;
   color: white;
   overflow-x: hidden;
-
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(35, 39, 75, 0.15),
-      rgba(31, 54, 91, 0.35)
-    ),
-    linear-gradient(
-      to bottom,
-      #f5a9a0 0%,
-      #f4a18e 20%,
-      #a66d89 48%,
-      #344b70 75%,
-      #152e50 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    #f5a9a0,
+    #a66d89 45%,
+    #344b70 75%,
+    #152e50
+  );
+  transition: background 3s ease;
 }
 
-/* 노을 */
+/* 하늘 */
 .sky {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 55vh;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at 50% 80%,
-    rgba(255, 205, 151, 0.75),
-    transparent 45%
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(
+    to bottom,
+    #eaa9b1,
+    #f3b49e,
+    #a87991,
+    #405677
   );
-  z-index: -1;
+  transition: background 3s ease;
+}
+
+/* 해 */
+.sun {
+  position: fixed;
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff8d9,
+    #ffd49b 65%,
+    #ffb48c
+  );
+  box-shadow:
+    0 0 35px #ffdbac,
+    0 0 90px rgba(255,190,140,0.65);
+  transform: translate(-50%, -50%);
+  z-index: -2;
+  pointer-events: none;
+  transition:
+    left 1s linear,
+    top 1s linear,
+    opacity 2s ease;
 }
 
 /* 바다 */
 .ocean {
   position: fixed;
   bottom: 0;
+  left: 0;
   width: 100%;
   height: 43vh;
+  z-index: -1;
+  overflow: hidden;
   background: linear-gradient(
     to bottom,
-    rgba(80, 91, 133, 0.6),
+    rgba(91,105,145,0.7),
     #203e60 60%,
     #142b49
   );
-  overflow: hidden;
-  z-index: -1;
+  transition: background 3s ease;
 }
 
-.sun {
-  position: fixed;
-  width: 135px;
-  height: 135px;
-  border-radius: 50%;
-  left: 50%;
-  top: 28%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    circle,
-    #fff3ce,
-    #ffd1a2 55%,
-    rgba(255, 196, 161, 0.1)
-  );
-  box-shadow: 0 0 75px rgba(255, 209, 164, 0.7);
-  z-index: -1;
-}
-
-/* 바다 물결 */
 .wave {
   position: absolute;
   width: 200%;
   height: 100px;
   left: -50%;
   border-radius: 45%;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255,255,255,0.13);
   animation: waveMove 12s linear infinite;
 }
 
-.wave.one {
-  top: 15%;
-}
+.wave.one { top: 15%; }
 
 .wave.two {
   top: 45%;
@@ -113,8 +110,8 @@ body {
 }
 
 @keyframes waveMove {
-  from { transform: rotate(0deg) translateX(-3%); }
-  to { transform: rotate(360deg) translateX(-3%); }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* 눈 */
@@ -124,8 +121,8 @@ body {
   color: white;
   pointer-events: none;
   z-index: 10;
-  animation: snowfall linear infinite;
   text-shadow: 0 0 8px white;
+  animation: snowfall linear forwards;
 }
 
 @keyframes snowfall {
@@ -140,7 +137,7 @@ body {
   }
 }
 
-/* 전체 페이지 */
+/* 페이지 */
 .container {
   width: 100%;
   max-width: 540px;
@@ -158,7 +155,7 @@ body {
 .christmas {
   font-size: 34px;
   margin-bottom: 12px;
-  text-shadow: 0 0 20px rgba(255,255,255,0.6);
+  text-shadow: 0 0 20px white;
 }
 
 .header h1 {
@@ -179,6 +176,20 @@ body {
   font-size: 13px;
   margin-top: 12px;
   color: #ffe4dc;
+}
+
+/* 실시간 해 정보 */
+.sun-info {
+  margin: 20px auto 0;
+  padding: 11px 15px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.17);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.25);
+  font-size: 12px;
+  line-height: 1.7;
 }
 
 /* 날짜 선택 */
@@ -204,7 +215,7 @@ input[type="date"] {
   padding: 14px;
   border: none;
   border-radius: 12px;
-  background: rgba(255,255,255,0.95);
+  background: white;
   color: #33435f;
   font-size: 15px;
 }
@@ -220,17 +231,15 @@ input[type="date"] {
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.3s;
 }
 
 .today-btn:hover {
-  transform: translateY(-2px);
   filter: brightness(1.1);
 }
 
 /* 급식 카드 */
 .menu-card {
-  background: rgba(255,255,255,0.83);
+  background: rgba(255,255,255,0.85);
   backdrop-filter: blur(18px);
   color: #34415c;
   border: 1px solid rgba(255,255,255,0.8);
@@ -283,11 +292,6 @@ input[type="date"] {
   color: #69758d;
 }
 
-.message-icon {
-  font-size: 38px;
-  margin-bottom: 10px;
-}
-
 .footer {
   text-align: center;
   margin-top: 30px;
@@ -305,28 +309,19 @@ input[type="date"] {
 }
 
 @media(max-width:480px) {
-  .container {
-    padding-top: 40px;
-  }
-
-  .header h1 {
-    font-size: 31px;
-  }
-
-  .menu-card {
-    padding: 23px 18px;
-  }
+  .container { padding-top: 40px; }
+  .header h1 { font-size: 31px; }
+  .menu-card { padding: 23px 18px; }
 }
-
 </style>
 </head>
 
 <body>
 
-<div class="sky"></div>
-<div class="sun"></div>
+<div class="sky" id="sky"></div>
+<div class="sun" id="sun"></div>
 
-<div class="ocean">
+<div class="ocean" id="ocean">
   <div class="wave one"></div>
   <div class="wave two"></div>
   <div class="wave three"></div>
@@ -344,9 +339,14 @@ input[type="date"] {
     <div class="subtitle">
       A little warmth in the winter sea
     </div>
+
+    <div class="sun-info" id="sunInfo">
+      🌅 서울의 실시간 하늘을 불러오는 중...
+    </div>
   </header>
 
   <section class="date-area">
+
     <label for="datePicker">
       ❄️ 오늘의 급식 날짜
     </label>
@@ -356,6 +356,7 @@ input[type="date"] {
     <button class="today-btn" id="todayBtn">
       ✨ 오늘의 급식 보기
     </button>
+
   </section>
 
   <section class="menu-card">
@@ -388,9 +389,295 @@ input[type="date"] {
 
 <script>
 
-// ==================================
-// 1. 나이스 API 설정
-// ==================================
+// ======================================
+// 1. 서울 위치 및 실시간 태양 계산
+// ======================================
+
+const LAT = 37.5665;
+const LON = 126.9780;
+const TIMEZONE = 9;
+
+const sun = document.getElementById("sun");
+const sky = document.getElementById("sky");
+const ocean = document.getElementById("ocean");
+const sunInfo = document.getElementById("sunInfo");
+
+// 각도를 라디안으로
+function rad(deg) {
+  return deg * Math.PI / 180;
+}
+
+// 라디안을 각도로
+function deg(value) {
+  return value * 180 / Math.PI;
+}
+
+// 태양 위치 계산
+function getSolarPosition(date) {
+
+  const start = Date.UTC(
+    date.getUTCFullYear(), 0, 1
+  );
+
+  const dayOfYear = Math.floor(
+    (Date.UTC(
+      date.getUTCFullYear(),
+      date.getUTCMonth(),
+      date.getUTCDate()
+    ) - start) / 86400000
+  ) + 1;
+
+  const hour =
+    date.getUTCHours() +
+    date.getUTCMinutes() / 60 +
+    date.getUTCSeconds() / 3600;
+
+  const gamma = 2 * Math.PI / 365 *
+    (dayOfYear - 1 + (hour - 12) / 24);
+
+  // 태양 적위
+  const declination =
+    0.006918
+    - 0.399912 * Math.cos(gamma)
+    + 0.070257 * Math.sin(gamma)
+    - 0.006758 * Math.cos(2 * gamma)
+    + 0.000907 * Math.sin(2 * gamma)
+    - 0.002697 * Math.cos(3 * gamma)
+    + 0.00148 * Math.sin(3 * gamma);
+
+  // 시간 방정식
+  const eqTime = 229.18 * (
+    0.000075
+    + 0.001868 * Math.cos(gamma)
+    - 0.032077 * Math.sin(gamma)
+    - 0.014615 * Math.cos(2 * gamma)
+    - 0.040849 * Math.sin(2 * gamma)
+  );
+
+  const utcMinutes =
+    date.getUTCHours() * 60 +
+    date.getUTCMinutes() +
+    date.getUTCSeconds() / 60;
+
+  const localMinutes =
+    utcMinutes + TIMEZONE * 60;
+
+  // 태양의 실제 시간
+  let solarMinutes =
+    localMinutes + eqTime + 4 * LON - 60 * TIMEZONE;
+
+  solarMinutes =
+    ((solarMinutes % 1440) + 1440) % 1440;
+
+  const hourAngle =
+    solarMinutes / 4 - 180;
+
+  const latRad = rad(LAT);
+
+  const cosZenith =
+    Math.sin(latRad) * Math.sin(declination) +
+    Math.cos(latRad) * Math.cos(declination) *
+    Math.cos(rad(hourAngle));
+
+  const altitude = deg(
+    Math.asin(
+      Math.max(-1, Math.min(1, cosZenith))
+    )
+  );
+
+  // 일출과 일몰 계산
+  const cosH0 =
+    (
+      Math.sin(rad(-0.833)) -
+      Math.sin(latRad) * Math.sin(declination)
+    ) /
+    (
+      Math.cos(latRad) * Math.cos(declination)
+    );
+
+  let sunriseAngle = 0;
+
+  if (cosH0 <= 1 && cosH0 >= -1) {
+    sunriseAngle = deg(Math.acos(cosH0));
+  }
+
+  const solarNoon =
+    (720 - 4 * LON - eqTime + 60 * TIMEZONE) / 60;
+
+  const sunrise =
+    solarNoon - sunriseAngle * 4 / 60;
+
+  const sunset =
+    solarNoon + sunriseAngle * 4 / 60;
+
+  return {
+    altitude,
+    hourAngle,
+    sunrise,
+    sunset,
+    solarNoon
+  };
+}
+
+
+// ======================================
+// 2. 시간 표시
+// ======================================
+
+function timeText(hours) {
+
+  let h = Math.floor(hours);
+  let m = Math.round((hours - h) * 60);
+
+  if (m >= 60) {
+    h++;
+    m = 0;
+  }
+
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
+
+
+// ======================================
+// 3. 실시간 해 움직임
+// ======================================
+
+function updateSun() {
+
+  const now = new Date();
+
+  const position = getSolarPosition(now);
+
+  const { altitude, sunrise, sunset, solarNoon } = position;
+
+  const isDay = altitude > -0.833;
+
+  if (isDay) {
+
+    // 일출부터 일몰까지 이동
+    const progress = Math.max(
+      0,
+      Math.min(
+        1,
+        (position.hourAngle +
+          deg(Math.acos(
+            Math.max(-1, Math.min(1,
+              (
+                Math.sin(rad(-0.833)) -
+                Math.sin(rad(LAT)) *
+                Math.sin(
+                  Math.asin(
+                    Math.sin(rad(23.44)) *
+                    Math.sin(rad(2 * Math.PI / 365 *
+                    (Math.floor((Date.UTC(
+                      now.getUTCFullYear(),
+                      now.getUTCMonth(),
+                      now.getUTCDate()
+                    ) - Date.UTC(now.getUTCFullYear(),0,1)) / 86400000) + 1) - 81) / 365)
+                  )
+                )
+              ) /
+              (
+                Math.cos(rad(LAT)) *
+                Math.cos(rad(23.44))
+              )
+            ))
+          ))) /
+          Math.max(1, 180)
+        )
+      )
+    );
+
+    // 시간에 따른 좌우 이동
+    const p = Math.max(
+      0,
+      Math.min(1, (position.hourAngle +
+        Math.acos(
+          Math.max(-1, Math.min(1,
+            (
+              Math.sin(rad(-0.833)) -
+              Math.sin(rad(LAT)) *
+              Math.sin(rad(23.44) * Math.sin(rad(80)))
+            ) /
+            (Math.cos(rad(LAT)) * Math.cos(rad(23.44)))
+          ))
+        ) * 180 / Math.PI
+      ) / 360)
+    );
+
+    const x = 5 + p * 90;
+
+    // 태양 고도에 따라 위아래 이동
+    const maxAltitude = Math.max(
+      10,
+      90 - Math.abs(LAT - 23.44)
+    );
+
+    const y = 80 - Math.max(
+      0,
+      altitude / maxAltitude
+    ) * 58;
+
+    sun.style.left = x + "%";
+    sun.style.top = y + "%";
+    sun.style.opacity = "1";
+
+    // 낮과 노을의 배경 변화
+    if (altitude < 5) {
+
+      sky.style.background =
+        "linear-gradient(to bottom, #e9a1a9, #edaa91, #ad7890, #405677)";
+
+    } else if (altitude < 20) {
+
+      sky.style.background =
+        "linear-gradient(to bottom, #8e9fc3, #e8a9a0, #f4b58e, #6e7899)";
+
+    } else {
+
+      sky.style.background =
+        "linear-gradient(to bottom, #8aaed3, #b8c7d8, #e6a9a0, #7184a2)";
+
+    }
+
+    ocean.style.background =
+      "linear-gradient(to bottom, rgba(105,120,155,.75), #31516e 60%, #142b49)";
+
+    let status = "☀️ 해가 떠 있는 중";
+
+    if (altitude < 5) {
+      status = "🌅 아름다운 일출·일몰 시간";
+    }
+
+    sunInfo.textContent =
+      `${status} · 일출 ${timeText(sunrise)} · 일몰 ${timeText(sunset)}`;
+
+  } else {
+
+    // 해가 진 밤
+    sun.style.opacity = "0";
+
+    sky.style.background =
+      "linear-gradient(to bottom, #111d3d, #34436a, #765b78, #283e5d)";
+
+    ocean.style.background =
+      "linear-gradient(to bottom, #35466c, #1d3657 60%, #10243e)";
+
+    sunInfo.textContent =
+      `🌙 해가 진 밤이에요 · 다음 일출 ${timeText(sunrise)}`;
+
+  }
+
+}
+
+// 1초마다 실제 태양 위치 갱신
+updateSun();
+setInterval(updateSun, 1000);
+
+
+// ======================================
+// 4. 나이스 급식 API
+// ======================================
 
 const API_URL =
   "https://open.neis.go.kr/hub/mealServiceDietInfo";
@@ -402,20 +689,12 @@ const API_PARAMS = {
   MMEAL_SC_CODE: "2"
 };
 
-const datePicker =
-  document.getElementById("datePicker");
-
-const result =
-  document.getElementById("result");
-
-const selectedDate =
-  document.getElementById("selectedDate");
+const datePicker = document.getElementById("datePicker");
+const result = document.getElementById("result");
+const selectedDate = document.getElementById("selectedDate");
 
 
-// ==================================
-// 2. 한국 시간 기준 오늘 날짜
-// ==================================
-
+// 한국 시간
 function getToday() {
 
   const parts = new Intl.DateTimeFormat(
@@ -438,10 +717,7 @@ function getToday() {
 }
 
 
-// ==================================
-// 3. 날짜 표시
-// ==================================
-
+// 날짜 변환
 function formatDate(date) {
   return date.replaceAll("-", "");
 }
@@ -455,10 +731,7 @@ function displayDate(date) {
 }
 
 
-// ==================================
-// 4. 메뉴 알레르기 번호 제거
-// ==================================
-
+// 알레르기 번호 제거
 function cleanMenu(menu) {
 
   return menu
@@ -474,10 +747,7 @@ function cleanMenu(menu) {
 }
 
 
-// ==================================
-// 5. HTML 특수문자 처리
-// ==================================
-
+// HTML 특수문자 처리
 function escapeHTML(text) {
 
   return String(text).replace(/[&<>"']/g, char => ({
@@ -491,10 +761,7 @@ function escapeHTML(text) {
 }
 
 
-// ==================================
-// 6. 급식 정보 불러오기
-// ==================================
-
+// 급식 조회
 async function loadMeal(date) {
 
   displayDate(date);
@@ -524,15 +791,12 @@ async function loadMeal(date) {
 
     const mealBox = data.mealServiceDietInfo;
 
-    // 급식이 없는 날
     if (!mealBox || !mealBox[1]?.row?.length) {
 
       result.innerHTML = `
         <div class="message">
-          <div class="message-icon">❄️</div>
+          <div style="font-size:38px;">❄️</div>
           <strong>오늘은 급식이 없습니다.</strong>
-          <br>
-          눈 내리는 겨울날,
           <br>
           다른 날짜의 급식도 확인해 보세요!
         </div>
@@ -543,16 +807,13 @@ async function loadMeal(date) {
 
     const meal = mealBox[1].row[0];
 
-    const menus = cleanMenu(
-      meal.DDISH_NM || ""
-    );
+    const menus = cleanMenu(meal.DDISH_NM || "");
 
     const menuHTML = menus.map(menu =>
       `<li>🍴 ${escapeHTML(menu)}</li>`
     ).join("");
 
     result.innerHTML = `
-
       <ul class="menu-list">
         ${menuHTML}
       </ul>
@@ -564,7 +825,6 @@ async function loadMeal(date) {
           ${escapeHTML(meal.CAL_INFO || "정보 없음")}
         </span>
       </div>
-
     `;
 
   } catch (error) {
@@ -573,12 +833,10 @@ async function loadMeal(date) {
 
     result.innerHTML = `
       <div class="message">
-        <div class="message-icon">⚠️</div>
+        <div style="font-size:38px;">⚠️</div>
         <strong>급식 정보를 불러오지 못했습니다.</strong>
         <br>
         인터넷 연결 또는 나이스 API 접속을 확인해 주세요.
-        <br>
-        잠시 후 다시 시도해 주세요.
       </div>
     `;
 
@@ -587,10 +845,7 @@ async function loadMeal(date) {
 }
 
 
-// ==================================
-// 7. 날짜 선택 이벤트
-// ==================================
-
+// 날짜 변경
 datePicker.addEventListener("change", () => {
 
   if (datePicker.value) {
@@ -600,10 +855,7 @@ datePicker.addEventListener("change", () => {
 });
 
 
-// ==================================
-// 8. 오늘 버튼
-// ==================================
-
+// 오늘 버튼
 document.getElementById("todayBtn")
   .addEventListener("click", () => {
 
@@ -616,9 +868,9 @@ document.getElementById("todayBtn")
   });
 
 
-// ==================================
-// 9. 눈 내리는 효과
-// ==================================
+// ======================================
+// 5. 눈 내리는 효과
+// ======================================
 
 function createSnow() {
 
@@ -626,14 +878,17 @@ function createSnow() {
 
   snow.className = "snow";
 
-  snow.textContent = Math.random() > 0.5 ? "❄" : "·";
+  snow.textContent =
+    Math.random() > 0.5 ? "❄" : "·";
 
-  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.left =
+    Math.random() * 100 + "vw";
 
   snow.style.fontSize =
     (Math.random() * 12 + 8) + "px";
 
-  snow.style.opacity = Math.random() * 0.7 + 0.3;
+  snow.style.opacity =
+    Math.random() * 0.7 + 0.3;
 
   snow.style.animationDuration =
     (Math.random() * 7 + 6) + "s";
@@ -646,13 +901,12 @@ function createSnow() {
 
 }
 
-// 눈을 일정하게 생성
 setInterval(createSnow, 250);
 
 
-// ==================================
-// 10. 처음 실행
-// ==================================
+// ======================================
+// 6. 처음 실행
+// ======================================
 
 const today = getToday();
 
