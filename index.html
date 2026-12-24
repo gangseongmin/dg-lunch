@@ -1,920 +1,287 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Winter Ocean | 당곡고등학교 급식</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두근두근 급식실</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 600px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #fffafc;
+      color: #333;
+    }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: "Malgun Gothic", sans-serif;
-  color: white;
-  overflow-x: hidden;
-  background: linear-gradient(
-    to bottom,
-    #f5a9a0,
-    #a66d89 45%,
-    #344b70 75%,
-    #152e50
-  );
-  transition: background 3s ease;
-}
+    h1 {
+      color: #e65b83;
+      text-align: center;
+    }
 
-/* 하늘 */
-.sky {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  background: linear-gradient(
-    to bottom,
-    #eaa9b1,
-    #f3b49e,
-    #a87991,
-    #405677
-  );
-  transition: background 3s ease;
-}
+    #info {
+      text-align: center;
+      color: #777;
+      margin-bottom: 24px;
+    }
 
-/* 해 */
-.sun {
-  position: fixed;
-  width: 105px;
-  height: 105px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #fff8d9,
-    #ffd49b 65%,
-    #ffb48c
-  );
-  box-shadow:
-    0 0 35px #ffdbac,
-    0 0 90px rgba(255,190,140,0.65);
-  transform: translate(-50%, -50%);
-  z-index: -2;
-  pointer-events: none;
-  transition:
-    left 1s linear,
-    top 1s linear,
-    opacity 2s ease;
-}
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 4px;
+      border-bottom: 1px solid #f1dce4;
+      gap: 12px;
+    }
 
-/* 바다 */
-.ocean {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 43vh;
-  z-index: -1;
-  overflow: hidden;
-  background: linear-gradient(
-    to bottom,
-    rgba(91,105,145,0.7),
-    #203e60 60%,
-    #142b49
-  );
-  transition: background 3s ease;
-}
+    .row span {
+      font-weight: 500;
+    }
 
-.wave {
-  position: absolute;
-  width: 200%;
-  height: 100px;
-  left: -50%;
-  border-radius: 45%;
-  background: rgba(255,255,255,0.13);
-  animation: waveMove 12s linear infinite;
-}
+    button {
+      font-size: 16px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid #f0b8ca;
+      background: white;
+      color: #e65b83;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
-.wave.one { top: 15%; }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
 
-.wave.two {
-  top: 45%;
-  animation-duration: 17s;
-  animation-direction: reverse;
-  opacity: 0.6;
-}
+    button:hover:not(:disabled) {
+      background: #fff0f5;
+    }
 
-.wave.three {
-  top: 75%;
-  animation-duration: 20s;
-  opacity: 0.4;
-}
-
-@keyframes waveMove {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* 눈 */
-.snow {
-  position: fixed;
-  top: -15px;
-  color: white;
-  pointer-events: none;
-  z-index: 10;
-  text-shadow: 0 0 8px white;
-  animation: snowfall linear forwards;
-}
-
-@keyframes snowfall {
-  0% {
-    transform: translateY(-10px) translateX(0);
-    opacity: 0;
-  }
-  10% { opacity: 0.9; }
-  100% {
-    transform: translateY(110vh) translateX(45px);
-    opacity: 0.2;
-  }
-}
-
-/* 페이지 */
-.container {
-  width: 100%;
-  max-width: 540px;
-  margin: 0 auto;
-  padding: 55px 22px 35px;
-  position: relative;
-  z-index: 2;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.christmas {
-  font-size: 34px;
-  margin-bottom: 12px;
-  text-shadow: 0 0 20px white;
-}
-
-.header h1 {
-  font-family: Georgia, serif;
-  font-size: 38px;
-  letter-spacing: 2px;
-  margin: 10px 0;
-  text-shadow: 0 3px 15px rgba(40,30,60,0.3);
-}
-
-.header p {
-  font-size: 14px;
-  letter-spacing: 3px;
-  color: #fff1ed;
-}
-
-.subtitle {
-  font-size: 13px;
-  margin-top: 12px;
-  color: #ffe4dc;
-}
-
-/* 실시간 해 정보 */
-.sun-info {
-  margin: 20px auto 0;
-  padding: 11px 15px;
-  width: fit-content;
-  max-width: 100%;
-  border-radius: 30px;
-  background: rgba(255,255,255,0.17);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.25);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-/* 날짜 선택 */
-.date-area {
-  background: rgba(255,255,255,0.18);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255,255,255,0.35);
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 8px 30px rgba(30,30,60,0.12);
-}
-
-.date-area label {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 12px;
-  font-weight: bold;
-}
-
-input[type="date"] {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 12px;
-  background: white;
-  color: #33435f;
-  font-size: 15px;
-}
-
-.today-btn {
-  width: 100%;
-  padding: 13px;
-  margin-top: 12px;
-  border: 1px solid rgba(255,255,255,0.4);
-  border-radius: 12px;
-  background: linear-gradient(120deg, #c77d88, #e6a69b);
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.today-btn:hover {
-  filter: brightness(1.1);
-}
-
-/* 급식 카드 */
-.menu-card {
-  background: rgba(255,255,255,0.85);
-  backdrop-filter: blur(18px);
-  color: #34415c;
-  border: 1px solid rgba(255,255,255,0.8);
-  border-radius: 24px;
-  padding: 28px 25px;
-  box-shadow: 0 15px 45px rgba(20,30,60,0.2);
-}
-
-.menu-title {
-  font-size: 20px;
-  font-weight: bold;
-  color: #53658c;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #e7e4e9;
-  margin-bottom: 15px;
-}
-
-.menu-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.menu-list li {
-  padding: 13px 5px;
-  border-bottom: 1px solid #ececf0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.menu-list li:last-child {
-  border-bottom: none;
-}
-
-.calorie {
-  margin-top: 22px;
-  padding: 18px;
-  border-radius: 15px;
-  text-align: center;
-  color: #765a75;
-  background: linear-gradient(120deg, #fbe8e8, #e9eafa);
-  font-weight: bold;
-  line-height: 1.8;
-}
-
-.message, .loading {
-  text-align: center;
-  padding: 35px 10px;
-  line-height: 1.8;
-  color: #69758d;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 30px;
-  color: rgba(255,255,255,0.8);
-  font-size: 12px;
-  line-height: 2;
-  letter-spacing: 1px;
-}
-
-.decoration {
-  text-align: center;
-  font-size: 19px;
-  margin: 22px 0 5px;
-  letter-spacing: 8px;
-}
-
-@media(max-width:480px) {
-  .container { padding-top: 40px; }
-  .header h1 { font-size: 31px; }
-  .menu-card { padding: 23px 18px; }
-}
-</style>
+    #sheetNotice {
+      z-index: 10;
+      padding: 8px;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="sky" id="sky"></div>
-<div class="sun" id="sun"></div>
-
-<div class="ocean" id="ocean">
-  <div class="wave one"></div>
-  <div class="wave two"></div>
-  <div class="wave three"></div>
-</div>
-
-<main class="container">
-
-  <header class="header">
-    <div class="christmas">🎄 ❄️ ✨</div>
-
-    <h1>Winter Ocean</h1>
-
-    <p>당곡고등학교 · LUNCH</p>
-
-    <div class="subtitle">
-      A little warmth in the winter sea
-    </div>
-
-    <div class="sun-info" id="sunInfo">
-      🌅 서울의 실시간 하늘을 불러오는 중...
-    </div>
-  </header>
-
-  <section class="date-area">
-
-    <label for="datePicker">
-      ❄️ 오늘의 급식 날짜
-    </label>
-
-    <input type="date" id="datePicker">
-
-    <button class="today-btn" id="todayBtn">
-      ✨ 오늘의 급식 보기
-    </button>
-
-  </section>
-
-  <section class="menu-card">
-
-    <div class="menu-title" id="selectedDate">
-      오늘의 점심 메뉴
-    </div>
-
-    <div id="result">
-      <div class="loading">
-        ❄️ 따뜻한 급식 정보를 불러오는 중...
-      </div>
-    </div>
-
-  </section>
-
-  <div class="decoration">
-    ✨ ❄️ 🎄 ❄️ ✨
-  </div>
-
-  <footer class="footer">
-    WINTER OCEAN · CHRISTMAS EDITION
-    <br>
-    DATA : NEIS 교육정보 개방 포털
-    <br>
-    © DANGGOK HIGH SCHOOL
-  </footer>
-
-</main>
-
-<script>
-
-// ======================================
-// 1. 서울 위치 및 실시간 태양 계산
-// ======================================
-
-const LAT = 37.5665;
-const LON = 126.9780;
-const TIMEZONE = 9;
-
-const sun = document.getElementById("sun");
-const sky = document.getElementById("sky");
-const ocean = document.getElementById("ocean");
-const sunInfo = document.getElementById("sunInfo");
-
-// 각도를 라디안으로
-function rad(deg) {
-  return deg * Math.PI / 180;
-}
-
-// 라디안을 각도로
-function deg(value) {
-  return value * 180 / Math.PI;
-}
-
-// 태양 위치 계산
-function getSolarPosition(date) {
-
-  const start = Date.UTC(
-    date.getUTCFullYear(), 0, 1
-  );
-
-  const dayOfYear = Math.floor(
-    (Date.UTC(
-      date.getUTCFullYear(),
-      date.getUTCMonth(),
-      date.getUTCDate()
-    ) - start) / 86400000
-  ) + 1;
-
-  const hour =
-    date.getUTCHours() +
-    date.getUTCMinutes() / 60 +
-    date.getUTCSeconds() / 3600;
-
-  const gamma = 2 * Math.PI / 365 *
-    (dayOfYear - 1 + (hour - 12) / 24);
-
-  // 태양 적위
-  const declination =
-    0.006918
-    - 0.399912 * Math.cos(gamma)
-    + 0.070257 * Math.sin(gamma)
-    - 0.006758 * Math.cos(2 * gamma)
-    + 0.000907 * Math.sin(2 * gamma)
-    - 0.002697 * Math.cos(3 * gamma)
-    + 0.00148 * Math.sin(3 * gamma);
-
-  // 시간 방정식
-  const eqTime = 229.18 * (
-    0.000075
-    + 0.001868 * Math.cos(gamma)
-    - 0.032077 * Math.sin(gamma)
-    - 0.014615 * Math.cos(2 * gamma)
-    - 0.040849 * Math.sin(2 * gamma)
-  );
-
-  const utcMinutes =
-    date.getUTCHours() * 60 +
-    date.getUTCMinutes() +
-    date.getUTCSeconds() / 60;
-
-  const localMinutes =
-    utcMinutes + TIMEZONE * 60;
-
-  // 태양의 실제 시간
-  let solarMinutes =
-    localMinutes + eqTime + 4 * LON - 60 * TIMEZONE;
-
-  solarMinutes =
-    ((solarMinutes % 1440) + 1440) % 1440;
-
-  const hourAngle =
-    solarMinutes / 4 - 180;
-
-  const latRad = rad(LAT);
-
-  const cosZenith =
-    Math.sin(latRad) * Math.sin(declination) +
-    Math.cos(latRad) * Math.cos(declination) *
-    Math.cos(rad(hourAngle));
-
-  const altitude = deg(
-    Math.asin(
-      Math.max(-1, Math.min(1, cosZenith))
-    )
-  );
-
-  // 일출과 일몰 계산
-  const cosH0 =
-    (
-      Math.sin(rad(-0.833)) -
-      Math.sin(latRad) * Math.sin(declination)
-    ) /
-    (
-      Math.cos(latRad) * Math.cos(declination)
-    );
-
-  let sunriseAngle = 0;
-
-  if (cosH0 <= 1 && cosH0 >= -1) {
-    sunriseAngle = deg(Math.acos(cosH0));
-  }
-
-  const solarNoon =
-    (720 - 4 * LON - eqTime + 60 * TIMEZONE) / 60;
-
-  const sunrise =
-    solarNoon - sunriseAngle * 4 / 60;
-
-  const sunset =
-    solarNoon + sunriseAngle * 4 / 60;
-
-  return {
-    altitude,
-    hourAngle,
-    sunrise,
-    sunset,
-    solarNoon
-  };
-}
-
-
-// ======================================
-// 2. 시간 표시
-// ======================================
-
-function timeText(hours) {
-
-  let h = Math.floor(hours);
-  let m = Math.round((hours - h) * 60);
-
-  if (m >= 60) {
-    h++;
-    m = 0;
-  }
-
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-}
-
-
-// ======================================
-// 3. 실시간 해 움직임
-// ======================================
-
-function updateSun() {
-
-  const now = new Date();
-
-  const position = getSolarPosition(now);
-
-  const { altitude, sunrise, sunset, solarNoon } = position;
-
-  const isDay = altitude > -0.833;
-
-  if (isDay) {
-
-    // 일출부터 일몰까지 이동
-    const progress = Math.max(
-      0,
-      Math.min(
-        1,
-        (position.hourAngle +
-          deg(Math.acos(
-            Math.max(-1, Math.min(1,
-              (
-                Math.sin(rad(-0.833)) -
-                Math.sin(rad(LAT)) *
-                Math.sin(
-                  Math.asin(
-                    Math.sin(rad(23.44)) *
-                    Math.sin(rad(2 * Math.PI / 365 *
-                    (Math.floor((Date.UTC(
-                      now.getUTCFullYear(),
-                      now.getUTCMonth(),
-                      now.getUTCDate()
-                    ) - Date.UTC(now.getUTCFullYear(),0,1)) / 86400000) + 1) - 81) / 365)
-                  )
-                )
-              ) /
-              (
-                Math.cos(rad(LAT)) *
-                Math.cos(rad(23.44))
-              )
-            ))
-          ))) /
-          Math.max(1, 180)
-        )
-      )
-    );
-
-    // 시간에 따른 좌우 이동
-    const p = Math.max(
-      0,
-      Math.min(1, (position.hourAngle +
-        Math.acos(
-          Math.max(-1, Math.min(1,
-            (
-              Math.sin(rad(-0.833)) -
-              Math.sin(rad(LAT)) *
-              Math.sin(rad(23.44) * Math.sin(rad(80)))
-            ) /
-            (Math.cos(rad(LAT)) * Math.cos(rad(23.44)))
-          ))
-        ) * 180 / Math.PI
-      ) / 360)
-    );
-
-    const x = 5 + p * 90;
-
-    // 태양 고도에 따라 위아래 이동
-    const maxAltitude = Math.max(
-      10,
-      90 - Math.abs(LAT - 23.44)
-    );
-
-    const y = 80 - Math.max(
-      0,
-      altitude / maxAltitude
-    ) * 58;
-
-    sun.style.left = x + "%";
-    sun.style.top = y + "%";
-    sun.style.opacity = "1";
-
-    // 낮과 노을의 배경 변화
-    if (altitude < 5) {
-
-      sky.style.background =
-        "linear-gradient(to bottom, #e9a1a9, #edaa91, #ad7890, #405677)";
-
-    } else if (altitude < 20) {
-
-      sky.style.background =
-        "linear-gradient(to bottom, #8e9fc3, #e8a9a0, #f4b58e, #6e7899)";
-
-    } else {
-
-      sky.style.background =
-        "linear-gradient(to bottom, #8aaed3, #b8c7d8, #e6a9a0, #7184a2)";
-
+  <h1>💗 두근두근 급식실</h1>
+
+  <p id="info">오늘 메뉴를 불러오는 중…</p>
+
+  <div id="menus"></div>
+
+  <script>
+    // 구글 시트 웹 앱 주소
+    const SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec";
+
+    // 시트와 주고받는 함수 (수정하지 않음)
+    async function callSheet(values) {
+      const notice = document.getElementById("sheetNotice") || document.createElement("p");
+      notice.id = "sheetNotice";
+      notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
+      document.body.prepend(notice);
+      if (values.menu) { notice.textContent = ""; document.body.inert = true; }
+      let result;
+      try {
+        result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
+      } catch (e) {
+        result = { ok: false, error: "시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한(모든 사용자)을 확인하세요." };
+      }
+      if (values.menu) document.body.inert = false;
+      if (!result.ok) notice.textContent = "⚠️ " + result.error;
+      return { counts: {}, ...result };
     }
 
-    ocean.style.background =
-      "linear-gradient(to bottom, rgba(105,120,155,.75), #31516e 60%, #142b49)";
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+    const DAY = 24 * 60 * 60 * 1000;
 
-    let status = "☀️ 해가 떠 있는 중";
+    const ymd = date =>
+      date.toLocaleDateString("sv-SE", {
+        timeZone: "Asia/Seoul"
+      }).replaceAll("-", "");
 
-    if (altitude < 5) {
-      status = "🌅 아름다운 일출·일몰 시간";
+    // 급식 불러오기
+    async function getMeal() {
+      for (let week = 0; week < 15; week++) {
+
+        const end = new Date(Date.now() - 7 * week * DAY);
+
+        const params = new URLSearchParams({
+          Type: "json",
+          ATPT_OFCDC_SC_CODE: "B10",
+          SD_SCHUL_CODE: "7010073",
+          MMEAL_SC_CODE: "2",
+          MLSV_FROM_YMD: ymd(new Date(end.getTime() - 6 * DAY)),
+          MLSV_TO_YMD: ymd(end)
+        });
+
+        const response = await fetch(NEIS + "?" + params);
+        const data = await response.json();
+
+        if (!data.mealServiceDietInfo) continue;
+
+        const row = data.mealServiceDietInfo[1].row.at(-1);
+
+        const menus = row.DDISH_NM
+          .split("<br/>")
+          .map(item =>
+            item.replace(/\([0-9.\s]*\)/g, "").trim()
+          )
+          .filter(item => item);
+
+        return {
+          day: row.MLSV_YMD,
+          menus: menus
+        };
+      }
+
+      return null;
     }
 
-    sunInfo.textContent =
-      `${status} · 일출 ${timeText(sunrise)} · 일몰 ${timeText(sunset)}`;
+    // 날짜 안내
+    function label(day) {
+      const date =
+        `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
 
-  } else {
-
-    // 해가 진 밤
-    sun.style.opacity = "0";
-
-    sky.style.background =
-      "linear-gradient(to bottom, #111d3d, #34436a, #765b78, #283e5d)";
-
-    ocean.style.background =
-      "linear-gradient(to bottom, #35466c, #1d3657 60%, #10243e)";
-
-    sunInfo.textContent =
-      `🌙 해가 진 밤이에요 · 다음 일출 ${timeText(sunrise)}`;
-
-  }
-
-}
-
-// 1초마다 실제 태양 위치 갱신
-updateSun();
-setInterval(updateSun, 1000);
-
-
-// ======================================
-// 4. 나이스 급식 API
-// ======================================
-
-const API_URL =
-  "https://open.neis.go.kr/hub/mealServiceDietInfo";
-
-const API_PARAMS = {
-  Type: "json",
-  ATPT_OFCDC_SC_CODE: "B10",
-  SD_SCHUL_CODE: "7010073",
-  MMEAL_SC_CODE: "2"
-};
-
-const datePicker = document.getElementById("datePicker");
-const result = document.getElementById("result");
-const selectedDate = document.getElementById("selectedDate");
-
-
-// 한국 시간
-function getToday() {
-
-  const parts = new Intl.DateTimeFormat(
-    "en-CA",
-    {
-      timeZone: "Asia/Seoul",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    }
-  ).formatToParts(new Date());
-
-  const values = {};
-
-  parts.forEach(part => {
-    values[part.type] = part.value;
-  });
-
-  return `${values.year}-${values.month}-${values.day}`;
-}
-
-
-// 날짜 변환
-function formatDate(date) {
-  return date.replaceAll("-", "");
-}
-
-function displayDate(date) {
-
-  const [year, month, day] = date.split("-");
-
-  selectedDate.textContent =
-    `🍽️ ${year}년 ${Number(month)}월 ${Number(day)}일 점심`;
-}
-
-
-// 알레르기 번호 제거
-function cleanMenu(menu) {
-
-  return menu
-    .replace(/<br\s*\/?>/gi, "\n")
-    .split("\n")
-    .map(item =>
-      item
-        .replace(/<[^>]*>/g, "")
-        .replace(/\s*\(\s*[\d.,\s]+\s*\)\s*$/, "")
-        .trim()
-    )
-    .filter(item => item.length > 0);
-}
-
-
-// HTML 특수문자 처리
-function escapeHTML(text) {
-
-  return String(text).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-
-}
-
-
-// 급식 조회
-async function loadMeal(date) {
-
-  displayDate(date);
-
-  result.innerHTML = `
-    <div class="loading">
-      ❄️ 급식 정보를 불러오는 중입니다...
-    </div>
-  `;
-
-  const params = new URLSearchParams({
-    ...API_PARAMS,
-    MLSV_YMD: formatDate(date)
-  });
-
-  try {
-
-    const response = await fetch(
-      `${API_URL}?${params.toString()}`
-    );
-
-    if (!response.ok) {
-      throw new Error("서버 응답 오류");
+      return day === ymd(new Date())
+        ? `오늘(${date}) 점심입니다.`
+        : `오늘은 급식이 없어 최근 급식(${date})을 보여 줍니다.`;
     }
 
-    const data = await response.json();
+    // 현재 급식 날짜
+    let currentDay = "";
 
-    const mealBox = data.mealServiceDietInfo;
+    // 메뉴별 하트 수
+    let hearts = {};
 
-    if (!mealBox || !mealBox[1]?.row?.length) {
+    // 중복 클릭 방지
+    const saving = new Set();
 
-      result.innerHTML = `
-        <div class="message">
-          <div style="font-size:38px;">❄️</div>
-          <strong>오늘은 급식이 없습니다.</strong>
-          <br>
-          다른 날짜의 급식도 확인해 보세요!
-        </div>
-      `;
+    // 구글 시트에서 하트 개수 불러오기
+    async function loadHearts() {
 
-      return;
+      const result = await callSheet({
+        date: currentDay
+      });
+
+      if (!result.ok) return false;
+
+      hearts = result.counts || {};
+
+      return true;
     }
 
-    const meal = mealBox[1].row[0];
+    // 하트 저장하기
+    async function addHeart(menu, button) {
 
-    const menus = cleanMenu(meal.DDISH_NM || "");
+      if (saving.has(menu)) return;
 
-    const menuHTML = menus.map(menu =>
-      `<li>🍴 ${escapeHTML(menu)}</li>`
-    ).join("");
+      saving.add(menu);
+      button.disabled = true;
 
-    result.innerHTML = `
-      <ul class="menu-list">
-        ${menuHTML}
-      </ul>
+      try {
 
-      <div class="calorie">
-        🔥 오늘의 칼로리
-        <br>
-        <span style="font-size:21px;">
-          ${escapeHTML(meal.CAL_INFO || "정보 없음")}
-        </span>
-      </div>
-    `;
+        // 서버에 저장 요청
+        const result = await callSheet({
+          date: currentDay,
+          menu: menu
+        });
 
-  } catch (error) {
+        if (!result.ok) return;
 
-    console.error(error);
+        // 서버가 돌려준 하트 수로 화면 갱신
+        hearts = result.counts || hearts;
 
-    result.innerHTML = `
-      <div class="message">
-        <div style="font-size:38px;">⚠️</div>
-        <strong>급식 정보를 불러오지 못했습니다.</strong>
-        <br>
-        인터넷 연결 또는 나이스 API 접속을 확인해 주세요.
-      </div>
-    `;
+        draw(currentMenus);
 
-  }
+      } finally {
 
-}
+        saving.delete(menu);
 
+        // 화면이 다시 그려졌으므로 버튼 상태는 새로 생성됨
+      }
+    }
 
-// 날짜 변경
-datePicker.addEventListener("change", () => {
+    let currentMenus = [];
 
-  if (datePicker.value) {
-    loadMeal(datePicker.value);
-  }
+    // 메뉴 화면 그리기
+    function draw(menus) {
 
-});
+      const box = document.getElementById("menus");
 
+      box.innerHTML = "";
 
-// 오늘 버튼
-document.getElementById("todayBtn")
-  .addEventListener("click", () => {
+      for (const menu of menus) {
 
-    const today = getToday();
+        const row = document.createElement("div");
+        row.className = "row";
 
-    datePicker.value = today;
+        const name = document.createElement("span");
+        name.textContent = menu;
 
-    loadMeal(today);
+        const button = document.createElement("button");
 
-  });
+        button.textContent = `❤️ ${hearts[menu] || 0}`;
 
+        button.disabled = saving.has(menu);
 
-// ======================================
-// 5. 눈 내리는 효과
-// ======================================
+        button.onclick = () => {
+          addHeart(menu, button);
+        };
 
-function createSnow() {
+        row.append(name, button);
 
-  const snow = document.createElement("div");
+        box.append(row);
+      }
+    }
 
-  snow.className = "snow";
+    // 프로그램 시작
+    async function start() {
 
-  snow.textContent =
-    Math.random() > 0.5 ? "❄" : "·";
+      const info = document.getElementById("info");
 
-  snow.style.left =
-    Math.random() * 100 + "vw";
+      try {
 
-  snow.style.fontSize =
-    (Math.random() * 12 + 8) + "px";
+        const meal = await getMeal();
 
-  snow.style.opacity =
-    Math.random() * 0.7 + 0.3;
+        if (!meal) {
+          info.textContent = "급식을 찾지 못했습니다.";
+          return;
+        }
 
-  snow.style.animationDuration =
-    (Math.random() * 7 + 6) + "s";
+        currentDay = meal.day;
+        currentMenus = meal.menus;
 
-  document.body.appendChild(snow);
+        info.textContent =
+          label(meal.day) + " 좋아하는 메뉴에 하트를 눌러 주세요.";
 
-  setTimeout(() => {
-    snow.remove();
-  }, 14000);
+        // 시트에서 기존 하트 수 불러오기
+        const loaded = await loadHearts();
 
-}
+        draw(currentMenus);
 
-setInterval(createSnow, 250);
+        if (!loaded) {
+          info.textContent += " 하트 정보를 불러오지 못했습니다.";
+        }
 
+      } catch (error) {
 
-// ======================================
-// 6. 처음 실행
-// ======================================
+        info.textContent =
+          "급식을 불러오지 못했습니다. 잠시 뒤 새로고침하세요.";
 
-const today = getToday();
+        console.error(error);
+      }
+    }
 
-datePicker.value = today;
+    start();
 
-loadMeal(today);
-
-</script>
+  </script>
 
 </body>
 </html>
+```
