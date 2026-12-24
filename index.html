@@ -1,287 +1,502 @@
-```html
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>두근두근 급식실</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두근두근 급식실 | WINTER SKATE</title>
 
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      max-width: 600px;
-      margin: 24px auto;
-      padding: 0 16px;
-      background: #fffafc;
-      color: #333;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Pretendard:wght@400;500;600;700;800&display=swap');
 
-    h1 {
-      color: #e65b83;
-      text-align: center;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    #info {
-      text-align: center;
-      color: #777;
-      margin-bottom: 24px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Pretendard', sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 0%, #253e5c 0%, transparent 55%),
+    linear-gradient(160deg, #101a2a, #080d17 75%);
+  overflow-x: hidden;
+}
 
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 4px;
-      border-bottom: 1px solid #f1dce4;
-      gap: 12px;
-    }
+/* 눈 내리는 효과 */
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 10;
+  animation: snowfall linear infinite;
+  opacity: 0.8;
+}
 
-    .row span {
-      font-weight: 500;
-    }
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10px) translateX(0);
+    opacity: 0;
+  }
+  15% { opacity: 0.9; }
+  100% {
+    transform: translateY(110vh) translateX(60px);
+    opacity: 0;
+  }
+}
 
-    button {
-      font-size: 16px;
-      padding: 7px 14px;
-      border-radius: 20px;
-      border: 1px solid #f0b8ca;
-      background: white;
-      color: #e65b83;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+/* 전체 화면 */
+.container {
+  width: min(650px, 100%);
+  margin: auto;
+  padding: 35px 20px 60px;
+  position: relative;
+  z-index: 1;
+}
 
-    button:disabled {
-      opacity: 0.5;
-      cursor: wait;
-    }
+/* 상단 라벨 */
+.top-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #9bb4d1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
 
-    button:hover:not(:disabled) {
-      background: #fff0f5;
-    }
+.tag {
+  color: #ff9568;
+  border: 1px solid #ff9568;
+  border-radius: 30px;
+  padding: 6px 11px;
+}
 
-    #sheetNotice {
-      z-index: 10;
-      padding: 8px;
-    }
-  </style>
+/* 메인 타이틀 */
+.hero {
+  margin-top: 55px;
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: clamp(42px, 10vw, 65px);
+  line-height: 1.15;
+  margin: 15px 0;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: #83cfff;
+}
+
+.hero p {
+  color: #a9bad0;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.hero .sticker {
+  display: inline-block;
+  background: #ff936c;
+  color: #101a2a;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  transform: rotate(-3deg);
+}
+
+/* 스케이트보드 장식 */
+.skate-decoration {
+  margin: 30px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.deck {
+  width: 160px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #ff9568, #f4c17a);
+  position: relative;
+  transform: rotate(-8deg);
+}
+
+.deck::before,
+.deck::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 3px solid #9bb4d1;
+  border-radius: 50%;
+  top: 10px;
+}
+
+.deck::before { left: 25px; }
+.deck::after { right: 25px; }
+
+.skate-text {
+  color: #718ba8;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+/* 급식 정보 */
+.info-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.13);
+  padding: 18px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+  backdrop-filter: blur(10px);
+}
+
+.info-title {
+  color: #83cfff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+#info {
+  color: #e0eaf5;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 메뉴 제목 */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 35px 0 17px;
+}
+
+.section-title h2 {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 25px;
+  margin: 0;
+}
+
+.section-title span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #83cfff;
+}
+
+/* 메뉴 카드 */
+#menus {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px;
+  background: linear-gradient(110deg, #1c2c40, #142235);
+  border: 1px solid #344961;
+  border-radius: 13px;
+  transition: 0.2s;
+  box-shadow: 0 5px 0 #080f1b;
+}
+
+.row:hover {
+  transform: translateY(-3px);
+  border-color: #83cfff;
+}
+
+.row span {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* 하트 버튼 */
+.row button {
+  flex-shrink: 0;
+  border: 1px solid #ff8eab;
+  background: rgba(255, 142, 171, 0.12);
+  color: #ff9db5;
+  border-radius: 30px;
+  padding: 9px 14px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.row button:hover {
+  background: #ff8eab;
+  color: #101a2a;
+  transform: scale(1.06);
+}
+
+.row button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* 아래쪽 문구 */
+.footer {
+  text-align: center;
+  margin-top: 55px;
+  color: #71859c;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+.footer strong {
+  color: #83cfff;
+}
+
+/* 작은 화면 */
+@media (max-width: 400px) {
+  .container {
+    padding: 25px 15px 45px;
+  }
+
+  .hero {
+    margin-top: 40px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <h1>💗 두근두근 급식실</h1>
+<div class="container">
 
-  <p id="info">오늘 메뉴를 불러오는 중…</p>
+  <div class="top-label">
+    <span>DDUNGEUN SKATE CLUB</span>
+    <span class="tag">WINTER EDITION ❄</span>
+  </div>
+
+  <header class="hero">
+    <span class="sticker">STREET FOOD VIBES</span>
+
+    <h1>
+      두근두근<br>
+      <span>급식실.</span>
+    </h1>
+
+    <p>
+      Cold winter, warm lunch.<br>
+      오늘의 급식에 좋아하는 마음을 남겨 봐!
+    </p>
+
+    <div class="skate-decoration">
+      <div class="deck"></div>
+      <span class="skate-text">SKATE · SNOW · LOVE</span>
+    </div>
+  </header>
+
+  <div class="info-card">
+    <div class="info-title">❄ TODAY'S LUNCH</div>
+    <p id="info">오늘 메뉴를 불러오는 중…</p>
+  </div>
+
+  <div class="section-title">
+    <h2>오늘의 메뉴</h2>
+    <span>GIVE IT A HEART ♥</span>
+  </div>
 
   <div id="menus"></div>
 
-  <script>
-    // 구글 시트 웹 앱 주소
-    const SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec";
+  <footer class="footer">
+    <strong>SKATE YOUR DAY.</strong><br>
+    MADE WITH LOVE & SNOW ❄
+  </footer>
 
-    // 시트와 주고받는 함수 (수정하지 않음)
-    async function callSheet(values) {
-      const notice = document.getElementById("sheetNotice") || document.createElement("p");
-      notice.id = "sheetNotice";
-      notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
-      document.body.prepend(notice);
-      if (values.menu) { notice.textContent = ""; document.body.inert = true; }
-      let result;
-      try {
-        result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
-      } catch (e) {
-        result = { ok: false, error: "시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한(모든 사용자)을 확인하세요." };
-      }
-      if (values.menu) document.body.inert = false;
-      if (!result.ok) notice.textContent = "⚠️ " + result.error;
-      return { counts: {}, ...result };
-    }
+</div>
 
-    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
-    const DAY = 24 * 60 * 60 * 1000;
+<script>
+// 눈송이 만들기
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = Math.random() > 0.5 ? "❄" : "·";
 
-    const ymd = date =>
-      date.toLocaleDateString("sv-SE", {
-        timeZone: "Asia/Seoul"
-      }).replaceAll("-", "");
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (Math.random() * 12 + 7) + "px";
+  snow.style.animationDuration = (Math.random() * 8 + 6) + "s";
+  snow.style.animationDelay = Math.random() * 10 + "s";
 
-    // 급식 불러오기
-    async function getMeal() {
-      for (let week = 0; week < 15; week++) {
+  document.body.appendChild(snow);
+}
 
-        const end = new Date(Date.now() - 7 * week * DAY);
+// 구글 시트 주소
+const SHEET_URL =
+"https://script.google.com/macros/s/AKfycbzzhZj1zZmjEdSMRZBqlXRjgDYvaGCiFQW41hmED7_meh4TD-aeW9yHhz3qx0MyiNmm/exec";
 
-        const params = new URLSearchParams({
-          Type: "json",
-          ATPT_OFCDC_SC_CODE: "B10",
-          SD_SCHUL_CODE: "7010073",
-          MMEAL_SC_CODE: "2",
-          MLSV_FROM_YMD: ymd(new Date(end.getTime() - 6 * DAY)),
-          MLSV_TO_YMD: ymd(end)
-        });
+// 기존 callSheet 함수 그대로 유지
+async function callSheet(values) {
+  const notice = document.getElementById("sheetNotice") || document.createElement("p");
+  notice.id = "sheetNotice";
+  notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
+  document.body.prepend(notice);
+  if (values.menu) { notice.textContent = ""; document.body.inert = true; }
+  let result;
+  try {
+    result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
+  } catch (e) {
+    result = { ok: false, error: "시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한(모든 사용자)을 확인하세요." };
+  }
+  if (values.menu) document.body.inert = false;
+  if (!result.ok) notice.textContent = "⚠️ " + result.error;
+  return { counts: {}, ...result };
+}
 
-        const response = await fetch(NEIS + "?" + params);
-        const data = await response.json();
+const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+const DAY = 24 * 60 * 60 * 1000;
 
-        if (!data.mealServiceDietInfo) continue;
+const ymd = date =>
+  date.toLocaleDateString("sv-SE", {
+    timeZone: "Asia/Seoul"
+  }).replaceAll("-", "");
 
-        const row = data.mealServiceDietInfo[1].row.at(-1);
+// 급식 불러오기
+async function getMeal() {
+  for (let week = 0; week < 15; week++) {
+    const end = new Date(Date.now() - 7 * week * DAY);
 
-        const menus = row.DDISH_NM
-          .split("<br/>")
-          .map(item =>
-            item.replace(/\([0-9.\s]*\)/g, "").trim()
-          )
-          .filter(item => item);
+    const params = new URLSearchParams({
+      Type: "json",
+      ATPT_OFCDC_SC_CODE: "B10",
+      SD_SCHUL_CODE: "7010073",
+      MMEAL_SC_CODE: "2",
+      MLSV_FROM_YMD: ymd(new Date(end.getTime() - 6 * DAY)),
+      MLSV_TO_YMD: ymd(end)
+    });
 
-        return {
-          day: row.MLSV_YMD,
-          menus: menus
-        };
-      }
+    const data = await (await fetch(NEIS + "?" + params)).json();
 
-      return null;
-    }
+    if (!data.mealServiceDietInfo) continue;
 
-    // 날짜 안내
-    function label(day) {
-      const date =
-        `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
+    const row = data.mealServiceDietInfo[1].row.at(-1);
 
-      return day === ymd(new Date())
-        ? `오늘(${date}) 점심입니다.`
-        : `오늘은 급식이 없어 최근 급식(${date})을 보여 줍니다.`;
-    }
+    const menus = row.DDISH_NM
+      .split("<br/>")
+      .map(item =>
+        item.replace(/\([0-9.\s]*\)/g, "").trim()
+      )
+      .filter(item => item);
 
-    // 현재 급식 날짜
-    let currentDay = "";
+    return {
+      day: row.MLSV_YMD,
+      menus: menus
+    };
+  }
 
-    // 메뉴별 하트 수
-    let hearts = {};
+  return null;
+}
 
-    // 중복 클릭 방지
-    const saving = new Set();
+// 날짜 안내
+function label(day) {
+  const date =
+    `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
 
-    // 구글 시트에서 하트 개수 불러오기
-    async function loadHearts() {
+  return day === ymd(new Date())
+    ? `오늘(${date}) 점심입니다.`
+    : `오늘은 급식이 없어 최근 급식(${date})을 보여 줍니다.`;
+}
 
-      const result = await callSheet({
-        date: currentDay
-      });
+let currentDay = "";
+let currentMenus = [];
+let hearts = {};
 
-      if (!result.ok) return false;
+// 구글 시트에서 하트 수 가져오기
+async function loadHearts() {
+  const result = await callSheet({
+    date: currentDay
+  });
 
-      hearts = result.counts || {};
+  if (!result.ok) return false;
 
-      return true;
-    }
+  hearts = result.counts || {};
+  return true;
+}
 
-    // 하트 저장하기
-    async function addHeart(menu, button) {
+// 메뉴 화면 그리기
+function draw() {
+  const box = document.getElementById("menus");
+  box.innerHTML = "";
 
-      if (saving.has(menu)) return;
+  for (const menu of currentMenus) {
+    const row = document.createElement("div");
+    row.className = "row";
 
-      saving.add(menu);
+    const name = document.createElement("span");
+    name.textContent = menu;
+
+    const button = document.createElement("button");
+    button.textContent = `❤️ ${hearts[menu] || 0}`;
+
+    button.onclick = async () => {
       button.disabled = true;
 
-      try {
+      const result = await callSheet({
+        date: currentDay,
+        menu: menu
+      });
 
-        // 서버에 저장 요청
-        const result = await callSheet({
-          date: currentDay,
-          menu: menu
-        });
+      if (result.ok) {
+        const updated = await loadHearts();
 
-        if (!result.ok) return;
-
-        // 서버가 돌려준 하트 수로 화면 갱신
-        hearts = result.counts || hearts;
-
-        draw(currentMenus);
-
-      } finally {
-
-        saving.delete(menu);
-
-        // 화면이 다시 그려졌으므로 버튼 상태는 새로 생성됨
+        if (updated) draw();
       }
+
+      button.disabled = false;
+    };
+
+    row.append(name, button);
+    box.append(row);
+  }
+}
+
+// 시작
+async function start() {
+  const info = document.getElementById("info");
+
+  try {
+    const meal = await getMeal();
+
+    if (!meal) {
+      info.textContent = "급식을 찾지 못했습니다.";
+      return;
     }
 
-    let currentMenus = [];
+    currentDay = meal.day;
+    currentMenus = meal.menus;
 
-    // 메뉴 화면 그리기
-    function draw(menus) {
+    info.textContent =
+      label(meal.day) + " 좋아하는 메뉴에 하트를 눌러 주세요.";
 
-      const box = document.getElementById("menus");
+    draw();
 
-      box.innerHTML = "";
+    const success = await loadHearts();
 
-      for (const menu of menus) {
+    if (success) draw();
 
-        const row = document.createElement("div");
-        row.className = "row";
+  } catch (error) {
+    info.textContent =
+      "나이스에 연결하지 못했습니다. 잠시 뒤 새로고침하세요.";
+  }
+}
 
-        const name = document.createElement("span");
-        name.textContent = menu;
-
-        const button = document.createElement("button");
-
-        button.textContent = `❤️ ${hearts[menu] || 0}`;
-
-        button.disabled = saving.has(menu);
-
-        button.onclick = () => {
-          addHeart(menu, button);
-        };
-
-        row.append(name, button);
-
-        box.append(row);
-      }
-    }
-
-    // 프로그램 시작
-    async function start() {
-
-      const info = document.getElementById("info");
-
-      try {
-
-        const meal = await getMeal();
-
-        if (!meal) {
-          info.textContent = "급식을 찾지 못했습니다.";
-          return;
-        }
-
-        currentDay = meal.day;
-        currentMenus = meal.menus;
-
-        info.textContent =
-          label(meal.day) + " 좋아하는 메뉴에 하트를 눌러 주세요.";
-
-        // 시트에서 기존 하트 수 불러오기
-        const loaded = await loadHearts();
-
-        draw(currentMenus);
-
-        if (!loaded) {
-          info.textContent += " 하트 정보를 불러오지 못했습니다.";
-        }
-
-      } catch (error) {
-
-        info.textContent =
-          "급식을 불러오지 못했습니다. 잠시 뒤 새로고침하세요.";
-
-        console.error(error);
-      }
-    }
-
-    start();
-
-  </script>
+start();
+</script>
 
 </body>
 </html>
-```
